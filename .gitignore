@@ -1,0 +1,4 @@
+*.code-workspace
+.vscode/sftp.json
+.env
+.learnings/
