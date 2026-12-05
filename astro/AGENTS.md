@@ -12,7 +12,7 @@ npm run dev      # http://localhost:4321
 npm run check    # astro check
 npm run build    # dist/
 npm run preview  # просмотр dist/
-npm run deploy   # build + Bunny CDN
+npm run deploy   # build + Bunny CDN (альтернативный канал, не продакшен)
 ```
 
 Dev-сервер удобно держать в фоне: `npx astro dev --background`, управление —
@@ -26,9 +26,10 @@ src/
 ├── content/        # продукты в Markdown (коллекция products)
 ├── content.config.ts
 ├── data/site.ts    # навигация, принципы, стек, email
+├── data/services.ts # четыре инженерных направления
 ├── layouts/BaseLayout.astro
 ├── lib/products.ts # сортировка коллекции по order
-├── pages/          # /, /products/, /products/[slug]/, /open-source/, /404
+├── pages/          # /, /products/, /products/[slug]/, /services/, /contact/, /about/, /404
 └── styles/global.css # тема DaisyUI и типографика
 ```
 

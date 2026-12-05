@@ -28,4 +28,4 @@ Teams that run more than one application and are tired of maintaining identity t
 
 ## Where it fits
 
-idify is one of three Delta Development products. pimify organises product information, contentify manages structured content, and idify is the account layer both of them — and everything else you run — can share.
+idify is part of the Delta Development product family. pimify organises product information, contentify manages structured content, AgileTracker tracks the work, and idify is the account layer they — and everything else you run — can share. Deltasite reports on how the sites you run perform over time.

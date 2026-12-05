@@ -3,16 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactCta from "../components/ContactCta.astro";
 import Hero from "../components/Hero.astro";
 import PageBody from "../components/PageBody.astro";
-import PrinciplesSection from "../components/PrinciplesSection.astro";
 import ProductsSection from "../components/ProductsSection.astro";
-import StackSection from "../components/StackSection.astro";
+import ServicesSection from "../components/ServicesSection.astro";
 import { site } from "../data/site";
 import type { TocItem } from "../components/PageToc.astro";
 
 const toc: TocItem[] = [
 	{ id: "products", label: "Products" },
-	{ id: "open-source", label: "Open source" },
-	{ id: "stack", label: "Stack" },
+	{ id: "services", label: "Services" },
 ];
 ---
 
@@ -20,8 +18,7 @@ const toc: TocItem[] = [
 	<Hero />
 	<PageBody items={toc}>
 		<ProductsSection />
-		<PrinciplesSection />
-		<StackSection />
+		<ServicesSection />
 	</PageBody>
 	<ContactCta />
 </BaseLayout>

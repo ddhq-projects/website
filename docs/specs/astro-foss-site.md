@@ -15,20 +15,23 @@ rfc: ../rfc/archive/astro-foss-site.md
 frontend-команды.
 
 - **Позиционирование.** В корне лежит [MARKETING.md](../../MARKETING.md):
-  миссия, аудитория, jobs to be done, определения трёх продуктов, принципы
-  FOSS, рамка конкуренции, голос бренда, цели сайта и перечень
-  неподтверждённых данных.
+  миссия, аудитория, jobs to be done, определения пяти продуктов,
+  направления услуг, принципы FOSS, рамка конкуренции, голос бренда, цели
+  сайта и перечень неподтверждённых данных.
 - **Контент.** Коллекция `products` в
   [src/content.config.ts](../../astro/src/content.config.ts) читается
-  `glob()`-loader'ом, три записи лежат в `src/content/products/`: idify,
-  pimify, contentify. Порядок задаётся полем `order`; сортировка — в
-  [src/lib/products.ts](../../astro/src/lib/products.ts). Необязательные
-  `status`, `repositoryUrl`, `docsUrl` не заполнены выдуманными значениями и в
-  разметку не попадают.
+  `glob()`-loader'ом, пять записей лежат в `src/content/products/`: idify,
+  pimify, contentify, agiletracker, deltasite. Порядок задаётся полем `order`;
+  сортировка —
+  в [src/lib/products.ts](../../astro/src/lib/products.ts). Необязательные
+  `status`, `repositoryUrl`, `docsUrl` не заполнены выдуманными значениями; у
+  AgileTracker указан подтверждённый владельцем репозиторий.
 - **Страницы.** `/`, `/products/`, `/products/idify/`, `/products/pimify/`,
-  `/products/contentify/`, `/open-source/` и `404`. Продуктовые страницы
-  генерируются из коллекции через `getStaticPaths()`, а не из отдельных
-  шаблонов.
+  `/products/contentify/`, `/products/agiletracker/`, `/products/deltasite/`,
+  `/services/`, `/about/`
+  и `404`. `/open-source/` — статический redirect на `/about/#foss-centric`.
+  Продуктовые страницы генерируются из коллекции через `getStaticPaths()`, а
+  не из отдельных шаблонов.
 - **Дизайн.** Одна светлая тема DaisyUI `ddhq` в
   [global.css](../../astro/src/styles/global.css): белый фон, чёрный текст,
   серые границы, акцент `#172554`. Общие layout, header/footer, примитивы
@@ -42,8 +45,10 @@ frontend-команды.
 - **Эксплуатация.** `npm ci` → `npm run check` → `npm run build` → статический
   `dist/`. Продакшен `https://ddhq.site` отдаётся GitHub Pages из зеркала
   `ddhq-projects/website` (Cloudflare впереди): workflow собирает `astro/` и
-  публикует `astro/dist/`. Скрипт Bunny (`npm run deploy`) сохранён как
-  альтернативный канал и сейчас не используется.
+  публикует `astro/dist/`. Из корня репозитория `make deploy` проверяет,
+  собирает и синхронизирует рабочее дерево в зеркало (`make deploy-dry` —
+  без push). Скрипт Bunny (`make deploy-bunny` → `npm run deploy`) сохранён
+  как альтернативный канал и сейчас не используется.
 
 Проверено: чистая установка, `astro check` и `astro build` без ошибок;
 `npm run preview` отдаёт `200` на всех страницах и `404` на неизвестном адресе;
@@ -102,7 +107,9 @@ frontend-команды.
 - **Внутренние страницы перестроены под паттерн.** Главная, каталог, страницы
   продуктов и Open Source получили hero, тело с TOC и завершающий CTA;
   промежуточный блок «Start with a product» на Open Source убран как дубль
-  CTA.
+  CTA. В [следующем RFC](../rfc/archive/products-services-about.md) Open Source
+  заменён страницей About и статическим redirect, а главная получила второе
+  направление Services.
 - **Тексты продуктов описывают дизайн-цели, а не реализованные функции.**
   Протоколы, каналы и API не заявлены; статусы, лицензии и репозитории ждут
   подтверждения владельца.

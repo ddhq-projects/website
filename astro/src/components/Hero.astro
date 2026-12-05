@@ -1,6 +1,7 @@
 ---
 import ButtonLink from "./ButtonLink.astro";
 import Container from "./Container.astro";
+import { featuredServices as services } from "../data/services";
 import { site } from "../data/site";
 import { getProducts } from "../lib/products";
 
@@ -13,20 +14,20 @@ const products = await getProducts();
 	>
 		<div>
 			<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-				FOSS-centric product development
+				FOSS-centric engineering
 			</p>
 			<h1
 				class="mt-5 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
 			>
-				Open-source software for the parts every platform rebuilds.
+				Open-source products and the engineering behind them.
 			</h1>
 			<p class="mt-6 max-w-xl text-lg leading-relaxed text-base-content/70">
-				Delta Development builds an identity provider, a product information system and a content platform —
-				developed in the open, designed to run on the infrastructure you control.
+				Delta Development builds open-source software for the parts every platform rebuilds — and
+				helps teams maintain, integrate and modernise the systems they already run.
 			</p>
 			<div class="mt-10 flex flex-wrap gap-3">
 				<ButtonLink href="/products/" size="lg">Explore products</ButtonLink>
-				<ButtonLink href="/open-source/" variant="outline" size="lg">How we work</ButtonLink>
+				<ButtonLink href="/services/" variant="outline" size="lg">Explore services</ButtonLink>
 			</div>
 		</div>
 
@@ -41,9 +42,11 @@ const products = await getProducts();
 			</div>
 			<div class="border-t border-base-300 pt-4">
 				<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
-					Approach
+					Services
 				</dt>
-				<dd class="mt-2 text-base-content/80">Open source, self-hosted, modular</dd>
+				<dd class="mt-2 text-base-content/80">
+					{services.map((service) => service.title).join(", ")}
+				</dd>
 			</div>
 			<div class="border-t border-base-300 pt-4">
 				<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">

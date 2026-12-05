@@ -10,20 +10,22 @@ export interface Principle {
 
 /**
  * Small, typed site settings. Product content lives in the `products`
- * collection; everything here is interface copy, navigation or the stack.
+ * collection, services in `src/data/services.ts`; everything here is
+ * interface copy, navigation or the stack.
  */
 export const site = {
 	name: "Delta Development",
-	title: "Delta Development — open-source products for identity, product data and content",
+	title: "Delta Development — open-source products and engineering services",
 	description:
-		"Delta Development is an open-source product team. We build idify, an identity provider, pimify, a product information system, and contentify, a content platform.",
+		"Delta Development is a FOSS-centric engineering team. We build open-source products for identity, product data, content, task tracking and website analytics, and help teams maintain, integrate, modernise and build systems on our stack.",
 	url: "https://ddhq.site",
 	email: "m@ddhq.site",
+	github: "https://github.com/ddhq-projects",
 	nav: [
 		{ label: "Products", href: "/products/" },
-		{ label: "Open Source", href: "/open-source/" },
-		{ label: "Stack", href: "/#stack" },
-		{ label: "Contact", href: "/#contact" },
+		{ label: "Services", href: "/services/" },
+		{ label: "About", href: "/about/" },
+		{ label: "Contact", href: "/contact/" },
 	] satisfies NavItem[],
 	principles: [
 		{

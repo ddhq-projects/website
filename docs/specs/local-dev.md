@@ -6,7 +6,7 @@ Node.js `>=22.23.4` и npm: ни CMS, ни PHP, ни MySQL, ни lerd не тр�
 ```text
 Браузер → npm run dev (Astro dev server)
               или
-npm run build → astro/dist/ → статический хостинг (Bunny CDN)
+npm run build → astro/dist/ → GitHub Pages (через make deploy)
 ```
 
 ## Запуск
@@ -48,18 +48,25 @@ npm run preview  # просмотр собранного сайта
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/idify/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/agiletracker/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/deltasite/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/services/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/about/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/open-source/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/unknown/
 ```
 
-Ожидаемо: `200` для существующих страниц и `404` для неизвестного адреса.
+Ожидаемо: `200` для существующих страниц, `200` для `/open-source/`
+(HTML с meta-refresh на `/about/#foss-centric`) и `404` для неизвестного
+адреса.
 
 ## Контент
 
 - Продукты — `astro/src/content/products/idify.md`, `pimify.md`,
-  `contentify.md`.
+  `contentify.md`, `agiletracker.md`, `deltasite.md`.
 - Схема — `astro/src/content.config.ts`.
 - Навигация, принципы, стек, email — `astro/src/data/site.ts`.
+- Инженерные услуги — `astro/src/data/services.ts`.
 - Публичные тексты сверяются с [MARKETING.md](../../MARKETING.md).
 
 Порядок карточек задаётся полем `order`, а не именем файла. Необязательные
@@ -74,22 +81,17 @@ Cloudflare. Этот репозиторий — источник, `website` — 
 `Deploy to GitHub Pages` собирает `astro/` и публикует `astro/dist/`.
 
 ```bash
-cd astro && npm run check && npm run build && cd ..
-
-tmp=$(mktemp -d)
-git clone git@github.com:ddhq-projects/website.git "$tmp"
-rsync -a --delete \
-  --exclude '.git' --exclude '.github' \
-  --exclude 'node_modules' --exclude 'dist' --exclude '.astro' \
-  --exclude '.env' --exclude '.learnings' --exclude '*.code-workspace' \
-  ./ "$tmp"/
-cd "$tmp" && git add -A && git commit -m "Deploy site" && git push origin main
+make deploy       # check + build, синхронизация в зеркало и push
+make deploy-dry   # то же без коммита и push: показать diff
 ```
 
-После пуша Actions собирает сайт; HTML на Cloudflare кешируется на 10 минут.
+Команда `make deploy` проверяет и собирает сайт, клонирует зеркало во
+временный каталог, синхронизирует рабочее дерево и делает push в `main`.
+Push запускает Actions; HTML на Cloudflare кешируется на 10 минут.
 
-Альтернативный канал — Bunny CDN (`npm run deploy`): собирает `dist/`,
-выгружает в Storage и сбрасывает кеш Pull Zone. Нужны `BUNNY_STORAGE_ZONE`,
-`BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`, `BUNNY_API_KEY` и, при
-необходимости, `BUNNY_STORAGE_HOST` — в окружении, `astro/.env` или корневом
-`.env` (оба игнорируются Git). Сейчас этот канал не используется.
+Альтернативный канал — Bunny CDN (`make deploy-bunny` → `npm run deploy`):
+собирает `dist/`, выгружает в Storage и сбрасывает кеш Pull Zone. Нужны
+`BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`,
+`BUNNY_API_KEY` и, при необходимости, `BUNNY_STORAGE_HOST` — в окружении,
+`astro/.env` или корневом `.env` (оба игнорируются Git). Зон Bunny для
+`ddhq.site` нет, поэтому этот канал сейчас не используется.

@@ -1,8 +1,10 @@
 # Delta Development — контекст для coding-агентов
 
-Статический сайт Delta Development на Astro: витрина трёх open-source продуктов — idify
-(identity provider), pimify (PIM) и contentify (content management). CMS,
-PHP, MySQL и lerd в проекте не используются.
+Статический сайт Delta Development на Astro: два направления — витрина
+open-source продуктов (idify — identity provider, pimify — PIM, contentify —
+content management, AgileTracker — task and project management, Deltasite —
+website analytics) и инженерные услуги (maintenance, integration, modernization,
+development). CMS, PHP, MySQL и lerd в проекте не используются.
 
 ## Структура
 
@@ -24,8 +26,11 @@ npm run dev       # dev-сервер, в фоне: npx astro dev --background
 npm run check     # astro check (типы + схема контента)
 npm run build     # статическая сборка в dist/
 npm run preview   # просмотр собранного dist/
-npm run deploy    # build + выгрузка в Bunny CDN (нужны BUNNY_* в astro/.env)
+npm run deploy    # build + выгрузка в Bunny CDN (альтернативный канал)
 ```
+
+Публикация в продакшен — из корня репозитория: `make deploy` (см. раздел
+«Публикация»).
 
 ## Контент и тексты
 
@@ -34,7 +39,9 @@ npm run deploy    # build + выгрузка в Bunny CDN (нужны BUNNY_* в
 - `order` обязателен: порядок `getCollection()` не гарантирован.
 - Необязательные `status`, `repositoryUrl`, `docsUrl` не заполняются
   выдуманными значениями; ссылки выводятся только при валидном URL.
-- Настройки интерфейса — `astro/src/data/site.ts`.
+- Настройки интерфейса — `astro/src/data/site.ts`; инженерные услуги —
+  `astro/src/data/services.ts` (один типизированный источник для главной и
+  `/services/`).
 - Любой новый публичный текст сверяется с `MARKETING.md`, особенно с разделом
   «Неподтверждённые данные». Клиенты, метрики, лицензии, статусы зрелости,
   протоколы и ссылки на несуществующие репозитории не публикуются.
@@ -44,9 +51,11 @@ npm run deploy    # build + выгрузка в Bunny CDN (нужны BUNNY_* в
 - Только SSG: без SSR-адаптера, без React/Next.js-островов и без
   обязательного клиентского JS. Мобильное меню — нативный `<details>`.
 - Страницы собираются по паттерну из [DESIGN.md](DESIGN.md): hero →
-  `PageBody` (липкий `PageToc` + секции) → `ContactCta`. Единственный скрипт —
-  прогрессивное улучшение, подсвечивающее активную секцию в TOC; без него
-  страница работает полностью.
+  `PageBody` (липкий `PageToc` + секции) → `ContactCta`. Исключение —
+  `/contact/`: email уже в теле страницы, поэтому её завершает `ExploreCta` —
+  призыв к продуктам и услугам. Единственный скрипт — прогрессивное
+  улучшение, подсвечивающее активную секцию в TOC; без него страница работает
+  полностью.
 - Сборка не должна обращаться к сети: никаких CMS/REST-запросов и внешних
   контентных API.
 - Одна светлая тема: белый фон, чёрный текст, серые границы, акцент
@@ -60,10 +69,12 @@ npm run deploy    # build + выгрузка в Bunny CDN (нужны BUNNY_* в
 
 - Продакшен `https://ddhq.site` — GitHub Pages из зеркала
   `ddhq-projects/website` (перед ним Cloudflare); workflow собирает `astro/`.
-  Пошаговая синхронизация — в [README](README.md), раздел «Публикация».
-- Bunny CDN (`npm run deploy`) — альтернативный канал, в продакшене не
-  используется. Секреты не попадают в Git: `astro/.env` и корневой `.env`
-  игнорируются.
+  Публикация — `make deploy` из корня (`scripts/deploy-pages.sh`): проверка,
+  сборка, синхронизация в зеркало и push; `make deploy-dry` показывает diff
+  без отправки. Подробности — в [README](README.md), раздел «Публикация».
+- Bunny CDN (`make deploy-bunny` → `npm run deploy`) — альтернативный канал,
+  в продакшене не используется: зон Bunny для `ddhq.site` нет. Секреты не
+  попадают в Git: `astro/.env` и корневой `.env` игнорируются.
 
 ## Документация
 

@@ -10,3 +10,6 @@ Astro-проект статического сайта Delta Development. Док
 npm ci
 npm run dev
 ```
+
+Публикация в продакшен — из корня репозитория: `make deploy` (GitHub Pages,
+см. [README](../README.md), раздел «Публикация»).

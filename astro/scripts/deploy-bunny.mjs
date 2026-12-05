@@ -20,7 +20,11 @@ const requiredVariables = ["BUNNY_STORAGE_ZONE", "BUNNY_STORAGE_KEY", "BUNNY_PUL
 const missingVariables = requiredVariables.filter((name) => !process.env[name]);
 
 if (missingVariables.length > 0) {
-	throw new Error(`Missing Bunny deployment settings: ${missingVariables.join(", ")}`);
+	throw new Error(
+		`Missing Bunny deployment settings: ${missingVariables.join(", ")}.\n` +
+			"Bunny is an alternative publishing channel; production is published by `make deploy` (GitHub Pages).\n" +
+			"To use Bunny, fill astro/.env with the values listed in astro/.env.example.",
+	);
 }
 
 const distDirectory = join(projectDirectory, "dist");

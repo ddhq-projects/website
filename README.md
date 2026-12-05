@@ -1,8 +1,9 @@
 # Delta Development
 
-Статический сайт Delta Development на Astro. Представляет три open-source продукта —
-[idify](https://ddhq.site/products/idify/), pimify и contentify — и объясняет
-подход команды к открытой разработке.
+Статический сайт Delta Development на Astro. Представляет open-source продукты —
+[idify](https://ddhq.site/products/idify/), pimify, contentify, AgileTracker и
+Deltasite — и инженерные услуги команды: maintenance, integration, modernization
+и development. Подход команды к открытой разработке описан на странице About.
 
 Сайт собирается в статический `dist/` и не зависит от CMS, PHP, базы данных
 или локальной инфраструктуры. Контент лежит рядом с кодом в Markdown.
@@ -37,12 +38,17 @@ npm run preview # локальный просмотр собранного dist/
 ## Что на сайте
 
 ```text
-/                      главная: продукты, принципы, стек, контакт
-/products/             каталог трёх продуктов
+/                      главная: два направления — Products и Services
+/products/             каталог пяти продуктов
 /products/idify/       identity provider
 /products/pimify/      product information management
 /products/contentify/  content management
-/open-source/          принципы и способы участия
+/products/agiletracker/ task and project management
+/products/deltasite/   website analytics
+/services/             maintenance, integration, modernization, development
+/contact/              прямой email и что включить в письмо
+/about/                команда, FOSS-centric подход, принципы, стек, участие
+/open-source/          статическое перенаправление на /about/#foss-centric
 ```
 
 Страница 404 отдаётся для неизвестных адресов. Header и footer общие для всех
@@ -62,6 +68,10 @@ canonical и OG-данные.
 выводятся только при наличии валидного URL; статус не выдумывается. Новый
 продукт добавляется Markdown-файлом, страница `/products/<slug>/` появляется
 автоматически.
+
+Инженерные услуги — типизированный источник
+[`astro/src/data/services.ts`](astro/src/data/services.ts): один массив питает
+секцию на главной и якорные секции `/services/`.
 
 Настройки интерфейса — навигация, принципы, стек, email — лежат в
 [`astro/src/data/site.ts`](astro/src/data/site.ts).
@@ -96,10 +106,22 @@ Workflow `Deploy to GitHub Pages` в зеркале собирает `astro/`
 Порядок публикации:
 
 ```bash
-# 1. Проверить сборку здесь
+make deploy       # check + build, синхронизация в зеркало и push
+make deploy-dry   # то же без коммита и push: показать, что уедет
+```
+
+`make deploy` — единственная команда публикации. Она проверяет и собирает
+сайт локально, клонирует зеркало во временный каталог, синхронизирует рабочее
+дерево (без `.git`, `.github`, зависимостей, `dist/`, `.env` и локальных
+файлов) и делает push в `main` зеркала. Push запускает Actions; через минуту
+изменения на `https://ddhq.site`. HTML кешируется Cloudflare на 10 минут,
+статика — дольше.
+
+Если нужно повторить шаги вручную:
+
+```bash
 cd astro && npm run check && npm run build && cd ..
 
-# 2. Синхронизировать репозиторий в зеркало (без .git, .github, зависимостей и секретов)
 tmp=$(mktemp -d)
 git clone git@github.com:ddhq-projects/website.git "$tmp"
 rsync -a --delete \
@@ -107,19 +129,12 @@ rsync -a --delete \
   --exclude 'node_modules' --exclude 'dist' --exclude '.astro' \
   --exclude '.env' --exclude '.learnings' --exclude '*.code-workspace' \
   ./ "$tmp"/
-
-# 3. Запустить деплой
-cd "$tmp"
-git add -A
-git commit -m "Deploy site"
-git push origin main
+cd "$tmp" && git add -A && git commit -m "Deploy site" && git push origin main
 ```
 
-Push в `main` запускает GitHub Actions; через минуту изменения на
-`https://ddhq.site`. HTML кешируется Cloudflare на 10 минут, статика — дольше.
-
-Bunny-скрипт (`npm run deploy`) сохранён как альтернативный канал и в
-продакшене сейчас не используется. Для него нужны `BUNNY_STORAGE_ZONE`,
+Bunny-скрипт (`make deploy-bunny` → `npm run deploy`) сохранён как
+альтернативный канал и в продакшене не используется: зоны Bunny для
+`ddhq.site` не созданы. Для него нужны `BUNNY_STORAGE_ZONE`,
 `BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`, `BUNNY_API_KEY` (и опциональный
 `BUNNY_STORAGE_HOST`) в окружении, `astro/.env` или корневом `.env`; файлы
 игнорируются Git.
@@ -132,7 +147,8 @@ Bunny-скрипт (`npm run deploy`) сохранён как альтернат
 │   ├── src/content/       # Markdown-записи продуктов
 │   ├── src/components/    # layout-примитивы и секции
 │   ├── src/pages/         # маршруты
-│   └── scripts/           # выгрузка в Bunny CDN
+│   └── scripts/           # альтернативная выгрузка в Bunny CDN
+├── scripts/               # публикация в GitHub Pages (make deploy)
 ├── docs/
 │   ├── rfc/               # RFC; завершённые — в archive/
 │   └── specs/             # актуальное описание реализованного

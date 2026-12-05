@@ -2,8 +2,7 @@
 
 ## Next
 
-- [ ] CI/CD на Sourcecraft: `npm ci`, `npm run check`, `npm run build` на каждый
-      PR — [репозиторий](https://sourcecraft.dev/aahq/ddhq-site?rev=main)
+- [ ] what is next?
 - [ ] Подтвердить у владельца статусы, лицензии и публичные ссылки продуктов и
       добавить их в `astro/src/content/products/*.md` (см. `MARKETING.md`, раздел
       «Неподтверждённые данные»)
@@ -13,6 +12,16 @@
       (скрипт сохранён, но не используется)
 
 ## Done
+
+- [x] Одна команда публикации: `make deploy` проверяет и собирает сайт,
+      синхронизирует рабочее дерево в зеркало `ddhq-projects/website` и делает
+      push; `make deploy-dry` показывает diff без отправки, Bunny остался
+      отдельной целью `make deploy-bunny`
+
+- [x] Deltasite добавлен пятым продуктом каталога:
+      [deltasite.md](astro/src/content/products/deltasite.md), страница
+      `/products/deltasite/`, обновлённые тексты каталога и `MARKETING.md` —
+      [spec](docs/specs/deltasite-product.md)
 
 - [x] Публикация на ddhq.site через GitHub Pages: зеркало
       [`ddhq-projects/website`](https://github.com/ddhq-projects/website),

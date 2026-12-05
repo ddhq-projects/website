@@ -28,4 +28,4 @@ Teams with a catalogue large enough that spreadsheets stop working: distributors
 
 ## Where it fits
 
-pimify is one of three Delta Development products. idify owns accounts and access across the applications around it, contentify manages structured content, and pimify keeps the product layer consistent.
+pimify is part of the Delta Development product family. idify owns accounts and access across the applications around it, contentify manages structured content, AgileTracker tracks the work, and pimify keeps the product layer consistent. Deltasite reports on how the sites you run perform over time.

@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import PageBody from "../components/PageBody.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import type { TocItem } from "../components/PageToc.astro";
+import { services } from "../data/services";
+
+const toc: TocItem[] = services.map(({ id, title }) => ({ id, label: title }));
+---
+
+<BaseLayout
+	title="Services"
+	description="Engineering services and consulting from Delta Development: maintenance, integration, modernization and development, plus code review, performance, rescue work, support and team augmentation."
+>
+	<PageHero
+		eyebrow="Services"
+		title="Engineering help around systems you already run"
+		description="Maintenance, integration, modernization and development, on the same open stack we use for our own products — plus focused consulting: code review, performance, rescue work, support and extra capacity. The work starts from the system you have, not from a template."
+	/>
+
+	<PageBody items={toc}>
+		{
+			services.map((service, index) => (
+				<section id={service.id}>
+					<SectionHeading
+						eyebrow={String(index + 1).padStart(2, "0")}
+						title={service.title}
+						description={service.description}
+					/>
+
+					<ul class="mt-8 grid gap-px border border-base-300 bg-base-300 sm:grid-cols-2">
+						{service.outcomes.map((outcome) => (
+							<li class="bg-base-100 px-5 py-4 text-sm leading-relaxed text-base-content/80">
+								{outcome}
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</PageBody>
+
+	<ContactCta />
+</BaseLayout>

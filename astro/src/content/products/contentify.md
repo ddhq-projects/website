@@ -28,4 +28,4 @@ Teams whose content has outgrown a single website: organisations with a site, do
 
 ## Where it fits
 
-contentify is one of three Delta Development products. idify handles accounts and access, pimify handles the product catalogue, and contentify handles everything a team publishes around them.
+contentify is part of the Delta Development product family. idify handles accounts and access, pimify handles the product catalogue, AgileTracker tracks the work, and contentify handles everything a team publishes around them. Deltasite reports on how the sites you run perform over time.
