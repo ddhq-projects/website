@@ -22,7 +22,19 @@ const { siteTitle = 'DDHQ' } = Astro.props;
       </nav>
     </div>
 
-    <div class="navbar-end hidden lg:flex">
+    <div class="navbar-end hidden lg:flex items-center gap-2">
+      <a
+        href="https://github.com/ddhq-projects/website"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-ghost btn-sm font-medium gap-2"
+        aria-label="Open source on GitHub (opens in a new tab)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.69 2.58 1.2 3.2.92.1-.72.39-1.2.7-1.48-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.11-2.94 0 0 .93-.3 3.06 1.14a10.5 10.5 0 0 1 2.79-.38c.95 0 1.9.13 2.79.38 2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z" />
+        </svg>
+        <span>Open source</span>
+      </a>
       <a href="mailto:m@ddhq.site" class="btn btn-primary btn-sm">Get in touch</a>
     </div>
 
@@ -38,6 +50,19 @@ const { siteTitle = 'DDHQ' } = Astro.props;
           <li><a href="#services">What we do</a></li>
           <li><a href="#stack">Stack</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li>
+            <a
+              href="https://github.com/ddhq-projects/website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.48-3.73-1.48-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.69 2.58 1.2 3.2.92.1-.72.39-1.2.7-1.48-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.11-2.94 0 0 .93-.3 3.06 1.14a10.5 10.5 0 0 1 2.79-.38c.95 0 1.9.13 2.79.38 2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53a11.1 11.1 0 0 0 7.56-10.52C23.1 5.33 18.27.5 12 .5Z" />
+              </svg>
+              <span>Open source</span>
+            </a>
+          </li>
           <li><a href="mailto:m@ddhq.site">Get in touch</a></li>
         </ul>
       </div>
