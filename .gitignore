@@ -2,3 +2,4 @@
 .vscode/sftp.json
 .env
 .learnings/
+node_modules/
