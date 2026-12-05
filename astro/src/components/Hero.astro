@@ -1,0 +1,58 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import Container from "./Container.astro";
+import { site } from "../data/site";
+import { getProducts } from "../lib/products";
+
+const products = await getProducts();
+---
+
+<section class="border-b border-base-300">
+	<Container
+		class="grid gap-12 py-20 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:gap-16 md:py-28"
+	>
+		<div>
+			<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+				FOSS-centric product development
+			</p>
+			<h1
+				class="mt-5 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+			>
+				Open-source software for the parts every platform rebuilds.
+			</h1>
+			<p class="mt-6 max-w-xl text-lg leading-relaxed text-base-content/70">
+				DDHQ builds an identity provider, a product information system and a content platform —
+				developed in the open, designed to run on the infrastructure you control.
+			</p>
+			<div class="mt-10 flex flex-wrap gap-3">
+				<ButtonLink href="/products/" size="lg">Explore products</ButtonLink>
+				<ButtonLink href="/open-source/" variant="outline" size="lg">How we work</ButtonLink>
+			</div>
+		</div>
+
+		<dl class="grid gap-5 text-sm">
+			<div class="border-t border-base-300 pt-4">
+				<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+					Products
+				</dt>
+				<dd class="mt-2 text-base-content/80">
+					{products.map((product) => product.data.name).join(", ")}
+				</dd>
+			</div>
+			<div class="border-t border-base-300 pt-4">
+				<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+					Approach
+				</dt>
+				<dd class="mt-2 text-base-content/80">Open source, self-hosted, modular</dd>
+			</div>
+			<div class="border-t border-base-300 pt-4">
+				<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+					Contact
+				</dt>
+				<dd class="mt-2">
+					<a href={`mailto:${site.email}`} class="text-primary hover:underline">{site.email}</a>
+				</dd>
+			</div>
+		</dl>
+	</Container>
+</section>

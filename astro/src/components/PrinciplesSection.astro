@@ -1,0 +1,34 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { site } from "../data/site";
+---
+
+<section id="open-source">
+	<SectionHeading
+		eyebrow="Open source"
+		title="Built in the open"
+		description="Open code is a direction, not a badge: it changes how software is chosen, documented and handed over."
+	/>
+	<ButtonLink href="/open-source/" variant="quiet" class="mt-5">
+		Read about open source →
+	</ButtonLink>
+
+	<ol class="mt-8 border-y border-base-300">
+		{
+			site.principles.map((principle, index) => (
+				<li class="grid gap-2 border-b border-base-300 py-5 last:border-b-0 sm:grid-cols-[3rem_1fr] sm:gap-6">
+					<span class="font-mono text-xs text-base-content/45">
+						{String(index + 1).padStart(2, "0")}
+					</span>
+					<div>
+						<h3 class="text-base font-semibold">{principle.title}</h3>
+						<p class="mt-1.5 text-sm leading-relaxed text-base-content/65">
+							{principle.description}
+						</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</section>

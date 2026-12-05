@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import Container from "../components/Container.astro";
+---
+
+<BaseLayout
+	title="Page not found"
+	description="The page you requested does not exist on ddhq.site."
+	noindex
+>
+	<section class="py-24 md:py-32">
+		<Container>
+			<p class="font-mono text-sm text-primary">404</p>
+			<h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+				This page does not exist.
+			</h1>
+			<p class="mt-4 max-w-xl text-lg leading-relaxed text-base-content/70">
+				The address may be outdated, or the page may have moved. The products and the way we work are
+				still a click away.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<ButtonLink href="/">Back to home</ButtonLink>
+				<ButtonLink href="/products/" variant="outline">Browse products</ButtonLink>
+			</div>
+		</Container>
+	</section>
+</BaseLayout>

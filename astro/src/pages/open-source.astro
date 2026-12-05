@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import PageBody from "../components/PageBody.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import type { TocItem } from "../components/PageToc.astro";
+import { site } from "../data/site";
+
+const toc: TocItem[] = [
+	{ id: "why-it-matters", label: "Why it matters" },
+	{ id: "principles", label: "Principles" },
+	{ id: "take-part", label: "Take part" },
+];
+---
+
+<BaseLayout
+	title="Open Source"
+	description="How DDHQ approaches open-source development: open code, open standards, self-hosting, portability and modular design."
+>
+	<PageHero
+		eyebrow="Open source"
+		title="Built in the open, run on your own terms"
+		description="Open source is how we work, not a marketing label we add after the fact. It decides which tools we choose, how we document our products and what happens when you want to leave."
+	/>
+
+	<PageBody items={toc}>
+		<section id="why-it-matters">
+			<SectionHeading eyebrow="Why it matters" title="Software you can inspect and keep" />
+
+			<div class="mt-6 max-w-2xl space-y-5 text-base leading-relaxed text-base-content/70">
+				<p>
+					A platform you cannot read is a platform you have to trust. That is a reasonable trade
+					until the vendor changes direction, raises the price or stops maintaining the product you
+					built on. Open source changes the terms: the code can be audited, run and continued
+					without asking permission.
+				</p>
+				<p>
+					The same logic applies to data. Products that hold identity, product information or
+					content hold something a company cannot afford to lose, so portability is a design
+					requirement rather than an export button added at the end.
+				</p>
+				<p>
+					Open development is also a form of honesty. Decisions, interfaces and limitations are
+					visible while they are being made, not discovered after a migration.
+				</p>
+			</div>
+		</section>
+
+		<section id="principles">
+			<SectionHeading
+				eyebrow="Principles"
+				title="What we hold to"
+				description="Five commitments that shape the products and the way they are built."
+			/>
+
+			<ol class="mt-8 border-y border-base-300">
+				{
+					site.principles.map((principle, index) => (
+						<li class="grid gap-3 border-b border-base-300 py-6 last:border-b-0 sm:grid-cols-[3rem_1fr] sm:gap-6">
+							<span class="font-mono text-xs text-base-content/45">
+								{String(index + 1).padStart(2, "0")}
+							</span>
+							<div>
+								<h3 class="text-lg font-semibold">{principle.title}</h3>
+								<p class="mt-2 max-w-2xl text-sm leading-relaxed text-base-content/65">
+									{principle.description}
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+
+		<section id="take-part">
+			<SectionHeading eyebrow="Take part" title="How to get involved" />
+
+			<ol class="mt-8 max-w-2xl space-y-6">
+				<li class="border-t border-base-300 pt-5">
+					<h3 class="text-base font-semibold">Use it and run it yourself</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Self-hosting is the point. If a product fits your problem, the best first step is to
+						run it on your own infrastructure and see where it does not fit.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-5">
+					<h3 class="text-base font-semibold">Tell us what is missing</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Bugs, gaps and awkward interfaces are easier to fix when they come with a real
+						scenario. Write to
+						<a href={`mailto:${site.email}`} class="text-primary hover:underline">{site.email}</a>{" "}
+						with what you tried and what happened.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-5">
+					<h3 class="text-base font-semibold">Contribute where the code is public</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						When a product has a public repository, its page links to it. If a product page has no
+						repository or documentation link yet, the project is not public — ask us and we will
+						tell you where things stand.
+					</p>
+				</li>
+			</ol>
+		</section>
+	</PageBody>
+
+	<ContactCta />
+</BaseLayout>

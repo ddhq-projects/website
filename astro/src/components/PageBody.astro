@@ -1,0 +1,26 @@
+---
+import Container from "./Container.astro";
+import PageToc, { type TocItem } from "./PageToc.astro";
+
+interface Props {
+	items: TocItem[];
+	tocLabel?: string;
+	class?: string;
+}
+
+const { items, tocLabel, class: className } = Astro.props;
+---
+
+<div class="border-b border-base-300">
+	<Container
+		class:list={[
+			"grid gap-10 xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-16",
+			className,
+		]}
+	>
+		<PageToc items={items} label={tocLabel} />
+		<div class="page-sections min-w-0">
+			<slot />
+		</div>
+	</Container>
+</div>

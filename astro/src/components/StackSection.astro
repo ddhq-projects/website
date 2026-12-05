@@ -1,0 +1,25 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { site } from "../data/site";
+---
+
+<section id="stack">
+	<SectionHeading
+		eyebrow="Stack"
+		title="What we build with"
+		description="Long-lived tools we work with every day. They are deliberate choices, not a shopping list."
+	/>
+
+	<ul class="mt-8 grid grid-cols-2 gap-px border border-base-300 bg-base-300 sm:grid-cols-3">
+		{
+			site.stack.map((name) => (
+				<li class="bg-base-100 px-5 py-4 text-sm font-medium text-base-content/85">{name}</li>
+			))
+		}
+	</ul>
+
+	<p class="mt-4 text-xs text-base-content/50">
+		Choices follow the problem: a small static site does not need the same machinery as a product
+		backend.
+	</p>
+</section>

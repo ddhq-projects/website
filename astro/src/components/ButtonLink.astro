@@ -1,0 +1,38 @@
+---
+interface Props {
+	href: string;
+	variant?: "solid" | "outline" | "quiet" | "invert" | "outline-invert";
+	size?: "sm" | "md" | "lg";
+	class?: string;
+}
+
+const { href, variant = "solid", size = "md", class: className } = Astro.props;
+
+const sizes = {
+	sm: "px-4 py-2 text-sm",
+	md: "px-5 py-2.5 text-sm",
+	lg: "px-6 py-3 text-base",
+};
+
+const variants = {
+	solid: "border-primary bg-primary text-primary-content hover:bg-primary/90",
+	outline:
+		"border-base-300 bg-transparent text-base-content hover:border-primary hover:text-primary",
+	quiet: "border-transparent text-primary hover:text-base-content",
+	invert: "border-primary-content bg-primary-content text-primary hover:bg-primary-content/85 focus-visible:outline-primary-content",
+	"outline-invert":
+		"border-primary-content/40 bg-transparent text-primary-content hover:border-primary-content focus-visible:outline-primary-content",
+};
+---
+
+<a
+	href={href}
+	class:list={[
+		"inline-flex items-center justify-center gap-2 border font-medium transition-colors",
+		variant === "quiet" ? "text-sm" : sizes[size],
+		variants[variant],
+		className,
+	]}
+>
+	<slot />
+</a>
