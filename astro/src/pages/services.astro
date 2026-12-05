@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
 import ContactCta from "../components/ContactCta.astro";
 import PageBody from "../components/PageBody.astro";
 import PageHero from "../components/PageHero.astro";
@@ -12,12 +13,12 @@ const toc: TocItem[] = services.map(({ id, title }) => ({ id, label: title }));
 
 <BaseLayout
 	title="Services"
-	description="Engineering services and consulting from Delta Development: maintenance, integration, modernization and development, plus code review, performance, rescue work, support and team augmentation."
+	description="Engineering services and consulting from Delta Development: maintenance, integration, modernization and development, plus consulting — from technical questions to a design document — code review, performance, rescue work, support and team augmentation."
 >
 	<PageHero
 		eyebrow="Services"
 		title="Engineering help around systems you already run"
-		description="Maintenance, integration, modernization and development, on the same open stack we use for our own products — plus focused consulting: code review, performance, rescue work, support and extra capacity. The work starts from the system you have, not from a template."
+		description="Maintenance, integration, modernization and development, on the same open stack we use for our own products — plus consulting from a technical question to a design document, and focused engagements: code review, performance, rescue work, support and extra capacity. The work starts from the system you have, not from a template."
 	/>
 
 	<PageBody items={toc}>
@@ -37,6 +38,14 @@ const toc: TocItem[] = services.map(({ id, title }) => ({ id, label: title }));
 							</li>
 						))}
 					</ul>
+
+					{service.detailHref && (
+						<div class="mt-6">
+							<ButtonLink href={service.detailHref} variant="outline">
+								Explore consulting →
+							</ButtonLink>
+						</div>
+					)}
 				</section>
 			))
 		}

@@ -51,6 +51,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/idify/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/agiletracker/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/products/deltasite/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/services/
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/services/consulting/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/about/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/open-source/
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/unknown/
@@ -66,7 +67,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/unknown/
   `contentify.md`, `agiletracker.md`, `deltasite.md`.
 - Схема — `astro/src/content.config.ts`.
 - Навигация, принципы, стек, email — `astro/src/data/site.ts`.
-- Инженерные услуги — `astro/src/data/services.ts`.
+- Инженерные услуги и консалтинг — `astro/src/data/services.ts`; отдельная
+  страница консультации — `astro/src/pages/services/consulting.astro`.
 - Публичные тексты сверяются с [MARKETING.md](../../MARKETING.md).
 
 Порядок карточек задаётся полем `order`, а не именем файла. Необязательные

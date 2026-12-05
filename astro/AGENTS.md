@@ -26,10 +26,10 @@ src/
 ├── content/        # продукты в Markdown (коллекция products)
 ├── content.config.ts
 ├── data/site.ts    # навигация, принципы, стек, email
-├── data/services.ts # четыре инженерных направления
+├── data/services.ts # четыре инженерных направления и шесть консультационных форматов
 ├── layouts/BaseLayout.astro
 ├── lib/products.ts # сортировка коллекции по order
-├── pages/          # /, /products/, /products/[slug]/, /services/, /contact/, /about/, /404
+├── pages/          # /, /products/, /products/[slug]/, /services/, /services/consulting/, /contact/, /about/, /404
 └── styles/global.css # тема DaisyUI и типографика
 ```
 

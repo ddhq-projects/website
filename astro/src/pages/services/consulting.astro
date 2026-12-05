@@ -1,0 +1,244 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import ContactCta from "../../components/ContactCta.astro";
+import PageBody from "../../components/PageBody.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import type { TocItem } from "../../components/PageToc.astro";
+import { site } from "../../data/site";
+
+const toc: TocItem[] = [
+	{ id: "when-it-helps", label: "When it helps" },
+	{ id: "questions-and-options", label: "Questions and options" },
+	{ id: "design-document", label: "The design document" },
+	{ id: "process", label: "From inputs to a decision" },
+];
+---
+
+<BaseLayout
+	title="Consulting"
+	description="Consulting from Delta Development: answers to technical questions, a comparison of realistic options, and a design document with risks and acceptance criteria that you can hand to any team."
+>
+	<PageHero
+		eyebrow="Consulting"
+		title="From a technical question to a design document"
+		description="Start with the question, not the build. We answer what the inputs support, compare the realistic options and write a design document with the trade-offs, risks and acceptance criteria — a document you can act on with any team."
+	/>
+
+	<PageBody items={toc}>
+		<section id="when-it-helps">
+			<SectionHeading
+				eyebrow="When it helps"
+				title="Start before the decision"
+				description="Consulting fits the point where a decision has to be made and the available information is not yet enough to make it well."
+			/>
+
+			<ul class="mt-8 grid gap-px border border-base-300 bg-base-300 sm:grid-cols-2">
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">A new project or a large change</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The scope is roughly known, but the architecture, data model or delivery path still
+						needs a decision before implementation starts.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Architecture, stack or boundary</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Several approaches are defensible, and the cost of choosing badly is paid later, in
+						maintenance and migration.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Options with unclear trade-offs</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Each option looks reasonable on its own. They need to be compared on the same
+						criteria, with their limits stated next to their benefits.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Concrete questions before committing</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						A specific concern blocks a decision and needs an answer that can be defended from
+						the evidence you already have.
+					</p>
+				</li>
+			</ul>
+
+			<p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/65">
+				Consulting works on the question and the decision. Development implements a task that
+				has already been chosen; Support and training works with a running system and its
+				current team; Code review reads code that exists. Consulting can show that one of these
+				is the next step, but it does not include it, and no follow-up engagement is required.
+			</p>
+		</section>
+
+		<section id="questions-and-options">
+			<SectionHeading
+				eyebrow="Questions and options"
+				title="Answers that name their limits"
+				description="We work from the context you provide: the goal, the current system, the constraints and what has already been tried. The answer records where the information ends instead of filling the gap with confidence."
+			/>
+
+			<ul class="mt-8 max-w-2xl space-y-5">
+				<li class="border-t border-base-300 pt-4">
+					<h3 class="text-base font-semibold">Direct answers where the inputs support one</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The question is answered from the system, the data and the constraints you describe,
+						not from a generic template.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-4">
+					<h3 class="text-base font-semibold">Goals, constraints and assumptions written down</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The decision is only as good as its inputs, so they are made explicit and checked
+						before the options are compared.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-4">
+					<h3 class="text-base font-semibold">The alternatives compared on one set of criteria</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The options that are actually available are assessed on the same grounds, so the
+						choice is between approaches and not between descriptions.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-4">
+					<h3 class="text-base font-semibold">Trade-offs, risks and unknowns stated as such</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						What could go wrong and what is still unknown is part of the answer, not a footnote
+						added after the recommendation.
+					</p>
+				</li>
+			</ul>
+
+			<p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/65">
+				There is no claim of one correct stack and no recommendation without the inputs to
+				support it. If the information is not sufficient, the gap becomes an open question or
+				an assumption, not a conclusion.
+			</p>
+		</section>
+
+		<section id="design-document">
+			<SectionHeading
+				eyebrow="Design document"
+				title="A design document you can use"
+				description="The document is the deliverable. It keeps the reasoning next to the decision, so the result can be reviewed, questioned and reused after the conversation ends."
+			/>
+
+			<ul class="mt-8 grid gap-px border border-base-300 bg-base-300 sm:grid-cols-2">
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Context and goal</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The problem the work addresses and what a good outcome looks like.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Inputs</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The systems, data, constraints and earlier attempts the document is based on.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Scope and constraints</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						What the document decides, and what it explicitly leaves out.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Alternatives</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The realistic options, split so they do not overlap and do not leave one out.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Recommendation</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The option we would choose and the reasoning behind it.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Risks and open questions</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						What could invalidate the decision and what is still unknown.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Acceptance criteria</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Checks that show whether the chosen direction still holds once work starts.
+					</p>
+				</li>
+				<li class="bg-base-100 px-5 py-4">
+					<h3 class="text-base font-semibold">Next steps</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The order of work that follows from the decision.
+					</p>
+				</li>
+			</ul>
+
+			<div class="mt-8 max-w-2xl border border-base-300 px-5 py-5">
+				<h3 class="text-base font-semibold">The document belongs to you</h3>
+				<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+					It is written to be used by an internal team, a current contractor or Delta
+					Development. Continuing with us is an option, not a requirement.
+				</p>
+			</div>
+		</section>
+
+		<section id="process">
+			<SectionHeading
+				eyebrow="Process"
+				title="From inputs to a decision"
+				description="The work starts with a written request. A short email is enough; a template is not required."
+			/>
+
+			<ol class="mt-8 max-w-2xl space-y-6">
+				<li class="border-t border-base-300 pt-5">
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">01</p>
+					<h3 class="mt-2 text-base font-semibold">Write</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						Describe the task, the outcome you need, useful links and the constraints you
+						already know.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-5">
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">02</p>
+					<h3 class="mt-2 text-base font-semibold">Clarify</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						We ask the questions needed to understand the context and the decision behind the
+						request.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-5">
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">03</p>
+					<h3 class="mt-2 text-base font-semibold">Compare</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						The realistic options are assessed against the same criteria and written down with
+						their trade-offs.
+					</p>
+				</li>
+				<li class="border-t border-base-300 pt-5">
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">04</p>
+					<h3 class="mt-2 text-base font-semibold">Hand over</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/65">
+						You receive the design document and can act on it with any team.
+					</p>
+				</li>
+			</ol>
+
+			<div class="mt-10 max-w-2xl border-t border-base-300 pt-6">
+				<p class="text-sm leading-relaxed text-base-content/65">
+					Send the request to the same address used for products and engineering work:
+				</p>
+				<div class="mt-4">
+					<ButtonLink href={`mailto:${site.email}`} size="lg">{site.email}</ButtonLink>
+				</div>
+				<p class="mt-4 text-sm leading-relaxed text-base-content/65">
+					Passwords, keys and other secrets are not needed and should not be sent.
+				</p>
+			</div>
+		</section>
+	</PageBody>
+
+	<ContactCta />
+</BaseLayout>

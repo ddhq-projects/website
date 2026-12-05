@@ -4,7 +4,8 @@
 open-source продуктов (idify — identity provider, pimify — PIM, contentify —
 content management, AgileTracker — task and project management, Deltasite —
 website analytics) и инженерные услуги (maintenance, integration, modernization,
-development). CMS, PHP, MySQL и lerd в проекте не используются.
+development) вместе с консалтингом от технического вопроса до
+дизайн-документа. CMS, PHP, MySQL и lerd в проекте не используются.
 
 ## Структура
 

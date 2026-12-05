@@ -32,13 +32,18 @@ rfc: ../rfc/archive/products-services-about.md
 - **Services.** Новый типизированный источник
   [src/data/services.ts](../../astro/src/data/services.ts) питает секцию
   `ServicesSection` на главной и страницу
-  [src/pages/services.astro](../../astro/src/pages/services.astro) с девятью
+  [src/pages/services.astro](../../astro/src/pages/services.astro) с десятью
   якорными секциями: четыре инженерных направления — `maintenance`,
-  `integration`, `modernization`, `development` — и пять консультационных
-  форматов — `code-review`, `performance`, `rescue`, `support-training`,
-  `team-augmentation`. На главной через `featuredServices` показываются только
-  четыре направления, `/services/` — все девять. Цен, SLA, сроков, кейсов и
-  форм нет; страница заканчивается общим email-CTA.
+  `integration`, `modernization`, `development` — и шесть консультационных
+  форматов — `consulting`, `code-review`, `performance`, `rescue`,
+  `support-training`, `team-augmentation`. На главной через `featuredServices`
+  показываются только четыре направления, `/services/` — все десять. Цен, SLA,
+  сроков, кейсов и форм нет; страница заканчивается общим email-CTA. У
+  Consulting есть отдельная страница
+  [src/pages/services/consulting.astro](../../astro/src/pages/services/consulting.astro)
+  (`/services/consulting/`), на которую ведёт необязательное поле
+  `Service.detailHref`. Подробное состояние услуги — в
+  [consulting-service.md](consulting-service.md).
 - **About.** Новая страница [src/pages/about.astro](../../astro/src/pages/about.astro)
   объединяет `who-we-are`, `foss-centric`, `stack` и `take-part`. FOSS-смыслы
   и пять принципов перенесены из старой страницы Open Source в
@@ -68,9 +73,11 @@ rfc: ../rfc/archive/products-services-about.md
 - **Продукты остаются Content Collection.** Новый продукт — Markdown-файл,
   страница `/products/<slug>/` появляется через `getStaticPaths()`. Внешний
   GitHub-загрузчик и CMS не добавлялись: сборка по-прежнему не ходит в сеть.
-- **Услуги — не коллекция.** У услуг нет самостоятельных длинных материалов,
-  поэтому один типизированный массив `Service[]` питает и главную, и
-  `/services/`; отдельные маршруты `/services/[slug]/` не создавались.
+- **Услуги — один типизированный источник, не коллекция.** Все десять услуг
+  живут в `Service[]`, который питает и главную, и `/services/`. Исключение —
+  Consulting: у него есть длинная страница `/services/consulting/`, и
+  необязательный `detailHref` связывает с ней карточку. Content Collection и
+  динамический `/services/[slug]/` не создавались.
 - **About как единый источник смыслов.** FOSS-подход, принципы и стек живут на
   `/about/`, а не дублируются на главной; `site.principles` и `site.stack`
   остаются типизированными источниками.
@@ -110,5 +117,6 @@ rfc: ../rfc/archive/products-services-about.md
   определены и не публикуются.
 - Статусы зрелости, лицензии и документация продуктов, кроме репозитория
   AgileTracker, остаются неподтверждёнными и на сайте не выводятся.
-- Отдельные страницы услуг и их Content Collection не создавались; при
-  появлении длинных материалов коллекцию можно добавить отдельным решением.
+- Отдельные страницы услуг и их Content Collection не создавались, кроме
+  локальной страницы Consulting; при появлении длинных материалов у других
+  услуг коллекцию можно добавить отдельным решением.

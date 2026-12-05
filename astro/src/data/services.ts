@@ -6,13 +6,15 @@ export interface Service {
 	outcomes: string[];
 	/** `false` keeps a narrower engagement off the home page; `/services/` shows all. */
 	featured?: boolean;
+	/** A service with a long page of its own; the catalogue links to it. */
+	detailHref?: string;
 }
 
 /**
- * The four engineering services plus five consulting engagements. One typed
+ * The four engineering services plus six consulting engagements. One typed
  * source feeds both the home page section and the anchored sections on
- * `/services/`; there is no separate service collection because no service has
- * a long page of its own.
+ * `/services/`. Consulting points at one standalone page through `detailHref`;
+ * the rest have no long page, so there is still no service collection.
  */
 export const services: Service[] = [
 	{
@@ -69,6 +71,21 @@ export const services: Service[] = [
 			"Modules around an existing system",
 			"A focused prototype for one problem",
 			"Code that stays maintainable after handover",
+		],
+	},
+	{
+		id: "consulting",
+		title: "Consulting",
+		featured: false,
+		detailHref: "/services/consulting/",
+		summary:
+			"Answers to concrete technical questions, a comparison of the realistic options, and a design document you can hand to any team.",
+		description:
+			"Consulting starts before a decision is made. We answer the questions the evidence supports, compare the options that are actually available, and write a design document from the inputs you provide — so the next step is a decision rather than a guess.",
+		outcomes: [
+			"Answers to concrete technical questions",
+			"Options compared on the same criteria, with trade-offs and risks",
+			"A design document with risks, acceptance criteria and next steps",
 		],
 	},
 	{

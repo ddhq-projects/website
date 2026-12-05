@@ -28,7 +28,7 @@ frontend-команды.
   AgileTracker указан подтверждённый владельцем репозиторий.
 - **Страницы.** `/`, `/products/`, `/products/idify/`, `/products/pimify/`,
   `/products/contentify/`, `/products/agiletracker/`, `/products/deltasite/`,
-  `/services/`, `/about/`
+  `/services/`, `/services/consulting/`, `/about/`
   и `404`. `/open-source/` — статический redirect на `/about/#foss-centric`.
   Продуктовые страницы генерируются из коллекции через `getStaticPaths()`, а
   не из отдельных шаблонов.

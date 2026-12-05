@@ -2,8 +2,9 @@
 
 Статический сайт Delta Development на Astro. Представляет open-source продукты —
 [idify](https://ddhq.site/products/idify/), pimify, contentify, AgileTracker и
-Deltasite — и инженерные услуги команды: maintenance, integration, modernization
-и development. Подход команды к открытой разработке описан на странице About.
+Deltasite — и инженерные услуги команды: maintenance, integration, modernization,
+development и консалтинг от технического вопроса до дизайн-документа. Подход
+команды к открытой разработке описан на странице About.
 
 Сайт собирается в статический `dist/` и не зависит от CMS, PHP, базы данных
 или локальной инфраструктуры. Контент лежит рядом с кодом в Markdown.
@@ -45,7 +46,8 @@ npm run preview # локальный просмотр собранного dist/
 /products/contentify/  content management
 /products/agiletracker/ task and project management
 /products/deltasite/   website analytics
-/services/             maintenance, integration, modernization, development
+/services/             maintenance, integration, modernization, development и консалтинг
+/services/consulting/  от технического вопроса до дизайн-документа
 /contact/              прямой email и что включить в письмо
 /about/                команда, FOSS-centric подход, принципы, стек, участие
 /open-source/          статическое перенаправление на /about/#foss-centric
@@ -69,9 +71,10 @@ canonical и OG-данные.
 продукт добавляется Markdown-файлом, страница `/products/<slug>/` появляется
 автоматически.
 
-Инженерные услуги — типизированный источник
+Инженерные услуги и консалтинг — типизированный источник
 [`astro/src/data/services.ts`](astro/src/data/services.ts): один массив питает
-секцию на главной и якорные секции `/services/`.
+секцию на главной и якорные секции `/services/`. Поле `detailHref` связывает
+карточку Consulting с отдельной страницей `/services/consulting/`.
 
 Настройки интерфейса — навигация, принципы, стек, email — лежат в
 [`astro/src/data/site.ts`](astro/src/data/site.ts).
