@@ -2,7 +2,7 @@
 name: "idify"
 category: "Identity provider"
 tagline: "One account layer for every application you run."
-description: "idify is DDHQ's identity provider: a single place for accounts, sessions and access across the applications an organisation runs."
+description: "idify is Delta Development's identity provider: a single place for accounts, sessions and access across the applications an organisation runs."
 order: 1
 ---
 
@@ -28,4 +28,4 @@ Teams that run more than one application and are tired of maintaining identity t
 
 ## Where it fits
 
-idify is one of three DDHQ products. pimify organises product information, contentify manages structured content, and idify is the account layer both of them — and everything else you run — can share.
+idify is one of three Delta Development products. pimify organises product information, contentify manages structured content, and idify is the account layer both of them — and everything else you run — can share.

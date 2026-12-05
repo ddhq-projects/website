@@ -1,11 +1,11 @@
 ---
-title: "DDHQ: FOSS-centric сайт на Astro без Roots"
+title: "Delta Development: FOSS-centric сайт на Astro без Roots"
 status: done
 completed: 2026-12-05
 rfc: ../rfc/archive/astro-foss-site.md
 ---
 
-# Spec: DDHQ — FOSS-centric сайт на Astro
+# Spec: Delta Development — FOSS-centric сайт на Astro
 
 ## Что сделано
 

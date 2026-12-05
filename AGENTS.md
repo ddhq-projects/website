@@ -1,6 +1,6 @@
-# DDHQ — контекст для coding-агентов
+# Delta Development — контекст для coding-агентов
 
-Статический сайт DDHQ на Astro: витрина трёх open-source продуктов — idify
+Статический сайт Delta Development на Astro: витрина трёх open-source продуктов — idify
 (identity provider), pimify (PIM) и contentify (content management). CMS,
 PHP, MySQL и lerd в проекте не используются.
 

@@ -1,6 +1,6 @@
-# DDHQ
+# Delta Development
 
-Статический сайт DDHQ на Astro. Представляет три open-source продукта —
+Статический сайт Delta Development на Astro. Представляет три open-source продукта —
 [idify](https://ddhq.site/products/idify/), pimify и contentify — и объясняет
 подход команды к открытой разработке.
 

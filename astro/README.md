@@ -1,6 +1,6 @@
-# DDHQ site
+# Delta Development site
 
-Astro-проект статического сайта DDHQ. Документация — в корне репозитория:
+Astro-проект статического сайта Delta Development. Документация — в корне репозитория:
 
 - [README.md](../README.md) — запуск, структура, публикация;
 - [AGENTS.md](AGENTS.md) — технические детали для агентов;

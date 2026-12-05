@@ -13,10 +13,10 @@ export interface Principle {
  * collection; everything here is interface copy, navigation or the stack.
  */
 export const site = {
-	name: "DDHQ",
-	title: "DDHQ — open-source products for identity, product data and content",
+	name: "Delta Development",
+	title: "Delta Development — open-source products for identity, product data and content",
 	description:
-		"DDHQ is an open-source product team. We build idify, an identity provider, pimify, a product information system, and contentify, a content platform.",
+		"Delta Development is an open-source product team. We build idify, an identity provider, pimify, a product information system, and contentify, a content platform.",
 	url: "https://ddhq.site",
 	email: "m@ddhq.site",
 	nav: [

@@ -2,7 +2,7 @@
 name: "contentify"
 category: "Content management"
 tagline: "Structured content your team can own."
-description: "contentify is DDHQ's content management system: a structured model for pages, articles and media, with content that outlives any single presentation."
+description: "contentify is Delta Development's content management system: a structured model for pages, articles and media, with content that outlives any single presentation."
 order: 3
 ---
 
@@ -28,4 +28,4 @@ Teams whose content has outgrown a single website: organisations with a site, do
 
 ## Where it fits
 
-contentify is one of three DDHQ products. idify handles accounts and access, pimify handles the product catalogue, and contentify handles everything a team publishes around them.
+contentify is one of three Delta Development products. idify handles accounts and access, pimify handles the product catalogue, and contentify handles everything a team publishes around them.

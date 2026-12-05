@@ -1,6 +1,6 @@
 # Astro frontend
 
-Статический сайт DDHQ (Astro 7 + TypeScript + Tailwind 4 + DaisyUI 5).
+Статический сайт Delta Development (Astro 7 + TypeScript + Tailwind 4 + DaisyUI 5).
 Корневой [README](../README.md) описывает проект целиком; здесь — то, что
 нужно при работе именно с `astro/`.
 

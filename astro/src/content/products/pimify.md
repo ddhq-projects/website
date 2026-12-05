@@ -2,7 +2,7 @@
 name: "pimify"
 category: "Product information management"
 tagline: "Product data that stays consistent wherever it is published."
-description: "pimify is DDHQ's product information system: one structured model for products, attributes and channels, instead of spreadsheets copied between teams."
+description: "pimify is Delta Development's product information system: one structured model for products, attributes and channels, instead of spreadsheets copied between teams."
 order: 2
 ---
 
@@ -28,4 +28,4 @@ Teams with a catalogue large enough that spreadsheets stop working: distributors
 
 ## Where it fits
 
-pimify is one of three DDHQ products. idify owns accounts and access across the applications around it, contentify manages structured content, and pimify keeps the product layer consistent.
+pimify is one of three Delta Development products. idify owns accounts and access across the applications around it, contentify manages structured content, and pimify keeps the product layer consistent.
