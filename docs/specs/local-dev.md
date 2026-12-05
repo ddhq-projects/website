@@ -68,14 +68,28 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:4321/unknown/
 
 ## Публикация
 
+Продакшен `https://ddhq.site` — GitHub Pages из репозитория
+[`ddhq-projects/website`](https://github.com/ddhq-projects/website) за
+Cloudflare. Этот репозиторий — источник, `website` — зеркало: workflow
+`Deploy to GitHub Pages` собирает `astro/` и публикует `astro/dist/`.
+
 ```bash
-cd astro
-npm run deploy
+cd astro && npm run check && npm run build && cd ..
+
+tmp=$(mktemp -d)
+git clone git@github.com:ddhq-projects/website.git "$tmp"
+rsync -a --delete \
+  --exclude '.git' --exclude '.github' \
+  --exclude 'node_modules' --exclude 'dist' --exclude '.astro' \
+  --exclude '.env' --exclude '.learnings' --exclude '*.code-workspace' \
+  ./ "$tmp"/
+cd "$tmp" && git add -A && git commit -m "Deploy site" && git push origin main
 ```
 
-Команда собирает сайт и выгружает `dist/` в Bunny Storage, затем сбрасывает
-кеш Pull Zone. Нужны переменные `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_KEY`,
-`BUNNY_PULLZONE_ID`, `BUNNY_API_KEY` и, при необходимости,
-`BUNNY_STORAGE_HOST`. Источники по приоритету: окружение, `astro/.env`,
-корневой `.env` (оба игнорируются Git). Шаблон — `astro/.env.example`.
-Публикация в продакшен — отдельное действие владельца.
+После пуша Actions собирает сайт; HTML на Cloudflare кешируется на 10 минут.
+
+Альтернативный канал — Bunny CDN (`npm run deploy`): собирает `dist/`,
+выгружает в Storage и сбрасывает кеш Pull Zone. Нужны `BUNNY_STORAGE_ZONE`,
+`BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`, `BUNNY_API_KEY` и, при
+необходимости, `BUNNY_STORAGE_HOST` — в окружении, `astro/.env` или корневом
+`.env` (оба игнорируются Git). Сейчас этот канал не используется.

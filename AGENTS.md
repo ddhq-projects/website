@@ -56,6 +56,15 @@ npm run deploy    # build + выгрузка в Bunny CDN (нужны BUNNY_* в
 - Проверка изменений: `npm run check` и `npm run build`; маршруты
   просматриваются через `npm run preview`.
 
+## Публикация
+
+- Продакшен `https://ddhq.site` — GitHub Pages из зеркала
+  `ddhq-projects/website` (перед ним Cloudflare); workflow собирает `astro/`.
+  Пошаговая синхронизация — в [README](README.md), раздел «Публикация».
+- Bunny CDN (`npm run deploy`) — альтернативный канал, в продакшене не
+  используется. Секреты не попадают в Git: `astro/.env` и корневой `.env`
+  игнорируются.
+
 ## Документация
 
 Проект ведётся по DD-SDD: RFC в `docs/rfc/`, итоговое состояние — в

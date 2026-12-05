@@ -9,9 +9,16 @@
       «Неподтверждённые данные»)
 - [ ] Решить, нужна ли русская версия сайта и отдельный контентный контур для
       блога/документации
+- [ ] Оставить один канал публикации: GitHub Pages (текущий) или Bunny CDN
+      (скрипт сохранён, но не используется)
 
 ## Done
 
+- [x] Публикация на ddhq.site через GitHub Pages: зеркало
+      [`ddhq-projects/website`](https://github.com/ddhq-projects/website),
+      workflow `Deploy to GitHub Pages` собирает `astro/` и выкладывает `dist/`
+- [x] Паттерн страницы hero → секции с липким TOC → CTA, описан в
+      [DESIGN.md](DESIGN.md)
 - [x] FOSS-centric версия сайта на Astro без Roots: три продукта, локальный
       контент, монохромная тема — [RFC](docs/rfc/archive/astro-foss-site.md)
 - [x] `MARKETING.md` с позиционированием, аудиторией и правилами публикации

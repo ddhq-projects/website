@@ -85,18 +85,44 @@ CTA**. Структура, компоненты и правила описаны
 
 ## Публикация
 
-Сборка и выгрузка в Bunny CDN:
+Живой сайт `https://ddhq.site` отдаётся **GitHub Pages** из репозитория
+[`ddhq-projects/website`](https://github.com/ddhq-projects/website), перед ним
+стоит Cloudflare. Рабочий репозиторий — этот, а `website` — зеркало для сборки
+и публикации.
+
+Workflow `Deploy to GitHub Pages` в зеркале собирает `astro/`
+(`npm ci`, `npm run check`, `npm run build`) и выкладывает `astro/dist/`.
+
+Порядок публикации:
 
 ```bash
-cd astro
-npm run deploy
+# 1. Проверить сборку здесь
+cd astro && npm run check && npm run build && cd ..
+
+# 2. Синхронизировать репозиторий в зеркало (без .git, .github, зависимостей и секретов)
+tmp=$(mktemp -d)
+git clone git@github.com:ddhq-projects/website.git "$tmp"
+rsync -a --delete \
+  --exclude '.git' --exclude '.github' \
+  --exclude 'node_modules' --exclude 'dist' --exclude '.astro' \
+  --exclude '.env' --exclude '.learnings' --exclude '*.code-workspace' \
+  ./ "$tmp"/
+
+# 3. Запустить деплой
+cd "$tmp"
+git add -A
+git commit -m "Deploy site"
+git push origin main
 ```
 
-Скрипт берёт `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`,
-`BUNNY_API_KEY` (и опциональный `BUNNY_STORAGE_HOST`) из переменных окружения,
-затем из `astro/.env`, затем из корневого `.env`. Оба файла игнорируются Git.
-Реальные значения в репозиторий не попадают. Публикация в продакшен
-выполняется владельцем отдельной командой после проверки сборки.
+Push в `main` запускает GitHub Actions; через минуту изменения на
+`https://ddhq.site`. HTML кешируется Cloudflare на 10 минут, статика — дольше.
+
+Bunny-скрипт (`npm run deploy`) сохранён как альтернативный канал и в
+продакшене сейчас не используется. Для него нужны `BUNNY_STORAGE_ZONE`,
+`BUNNY_STORAGE_KEY`, `BUNNY_PULLZONE_ID`, `BUNNY_API_KEY` (и опциональный
+`BUNNY_STORAGE_HOST`) в окружении, `astro/.env` или корневом `.env`; файлы
+игнорируются Git.
 
 ## Структура
 
