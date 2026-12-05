@@ -43,7 +43,10 @@ frontend-команды.
   `PageBody`, `PageToc`; оглавление липнет под шапкой на `xl` и подсвечивает
   активную секцию. `404` — документированное исключение.
 - **Эксплуатация.** `npm ci` → `npm run check` → `npm run build` → статический
-  `dist/`. Продакшен `https://ddhq.site` отдаётся GitHub Pages из зеркала
+  `dist/`. Сборка дополнительно отдаёт `sitemap-index.xml` (интеграция
+  `@astrojs/sitemap`, без `404` и `/open-source/`) и `robots.txt` из
+  `astro/public/` со ссылкой на карту. Продакшен `https://ddhq.site` отдаётся
+  GitHub Pages из зеркала
   `ddhq-projects/website` (Cloudflare впереди): workflow собирает `astro/` и
   публикует `astro/dist/`. Из корня репозитория `make deploy` проверяет,
   собирает и синхронизирует рабочее дерево в зеркало (`make deploy-dry` —
