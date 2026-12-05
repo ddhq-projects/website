@@ -50,7 +50,8 @@ rfc: ../rfc/archive/products-services-about.md
   `PrinciplesSection`; стек — в `StackSection`. Истории компании, размера
   команды и юридических сведений нет.
 - **Главная и навигация.** Hero предлагает два действия — **Explore products**
-  и **Explore services** — и показывает факты о продуктах, услугах и контакте.
+  и **Explore services** — и держит только заголовок, лид и кнопки: правой
+  колонки с фактами нет, она оставлена пустой под будущие иллюстрации.
   В теле главной остались только секции Products и Services. Навигация header
   (desktop и `<details>`) — Products, Services, About, Contact; текущий раздел
   помечается `aria-current="page"`. Footer выводит четыре продукта, а в
