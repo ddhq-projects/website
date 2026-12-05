@@ -1,0 +1,83 @@
+---
+export interface TocItem {
+	id: string;
+	label: string;
+}
+
+interface Props {
+	items: TocItem[];
+	label?: string;
+}
+
+const { items, label = "On this page" } = Astro.props;
+---
+
+<nav aria-label={label} class="hidden pt-14 xl:block">
+	<div class="sticky top-24">
+		<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+			{label}
+		</p>
+		<ul class="mt-4 border-l border-base-300">
+			{
+				items.map((item) => (
+					<li>
+						<a
+							data-toc-link
+							href={`#${item.id}`}
+							class="toc-link -ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-base-content/60 transition-colors hover:text-primary"
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</nav>
+
+<script>
+	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+
+	if (links.length > 0) {
+		const sections = links
+			.map((link) => document.getElementById(link.hash.slice(1)))
+			.filter((section): section is HTMLElement => section !== null);
+
+		const activate = (id: string) => {
+			for (const link of links) {
+				const active = link.hash === `#${id}`;
+				link.classList.toggle("is-active", active);
+				if (active) {
+					link.setAttribute("aria-current", "location");
+				} else {
+					link.removeAttribute("aria-current");
+				}
+			}
+		};
+
+		if (sections.length > 0) {
+			// The section whose top has just passed the sticky header is the one
+			// being read; geometry is more reliable than intersection order.
+			const update = () => {
+				let current = sections[0].id;
+				for (const section of sections) {
+					if (section.getBoundingClientRect().top <= 120) {
+						current = section.id;
+					}
+				}
+				activate(current);
+			};
+
+			const observer = new IntersectionObserver(update, {
+				rootMargin: "-80px 0px -70% 0px",
+				threshold: 0,
+			});
+
+			for (const section of sections) {
+				observer.observe(section);
+			}
+
+			update();
+		}
+	}
+</script>

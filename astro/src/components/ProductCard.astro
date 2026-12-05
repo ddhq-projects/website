@@ -1,0 +1,39 @@
+---
+import { formatOrder, type Product } from "../lib/products";
+
+interface Props {
+	product: Product;
+	class?: string;
+}
+
+const { product, class: className } = Astro.props;
+const { name, category, tagline, description, order } = product.data;
+const href = `/products/${product.id}/`;
+---
+
+<article
+	class:list={[
+		"group relative flex flex-col border border-base-300 bg-base-100 p-6 transition-colors hover:border-primary/50 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary",
+		className,
+	]}
+>
+	<div class="flex min-h-8 items-baseline justify-between gap-4">
+		<span class="font-mono text-xs text-base-content/45">{formatOrder(order)}</span>
+		<span class="text-xs font-medium tracking-[0.12em] text-base-content/55 uppercase">
+			{category}
+		</span>
+	</div>
+
+	<h3 class="mt-8 text-2xl font-semibold tracking-tight">
+		<a href={href} class="after:absolute after:inset-0 after:content-['']">{name}</a>
+	</h3>
+	<p class="mt-2 text-sm font-medium text-primary">{tagline}</p>
+	<p class="mt-4 text-sm leading-relaxed text-base-content/65">{description}</p>
+
+	<span
+		class="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-medium text-base-content/80"
+		aria-hidden="true"
+	>
+		View product <span aria-hidden="true">→</span>
+	</span>
+</article>

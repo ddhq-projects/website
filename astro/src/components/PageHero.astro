@@ -1,0 +1,25 @@
+---
+import Container from "./Container.astro";
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	description?: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="border-b border-base-300">
+	<Container class="py-16 md:py-20">
+		<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">{eyebrow}</p>
+		<h1 class="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+			{title}
+		</h1>
+		{
+			description && (
+				<p class="mt-6 max-w-2xl text-lg leading-relaxed text-base-content/70">{description}</p>
+			)
+		}
+	</Container>
+</section>

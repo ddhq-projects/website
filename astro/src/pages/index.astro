@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import Hero from "../components/Hero.astro";
+import PageBody from "../components/PageBody.astro";
+import ProductsSection from "../components/ProductsSection.astro";
+import ServicesSection from "../components/ServicesSection.astro";
+import { site } from "../data/site";
+import type { TocItem } from "../components/PageToc.astro";
+
+const toc: TocItem[] = [
+	{ id: "products", label: "Products" },
+	{ id: "services", label: "Services" },
+];
+---
+
+<BaseLayout title={site.name} description={site.description}>
+	<Hero />
+	<PageBody items={toc}>
+		<ProductsSection />
+		<ServicesSection />
+	</PageBody>
+	<ContactCta />
+</BaseLayout>

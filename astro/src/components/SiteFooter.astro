@@ -1,0 +1,96 @@
+---
+import Container from "./Container.astro";
+import { site } from "../data/site";
+import { getProducts } from "../lib/products";
+
+const products = await getProducts();
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-base-300 bg-base-100">
+	<Container class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+		<div>
+			<a href="/" class="text-lg font-semibold tracking-tight">Delta Development</a>
+			<p class="mt-3 max-w-xs text-sm leading-relaxed text-base-content/60">
+				Open-source products for identity, product data, content, work tracking and website
+				analytics, and engineering services around them — built to run on your own infrastructure.
+			</p>
+		</div>
+
+		<nav aria-label="Products">
+			<h2 class="text-xs font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+				Products
+			</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				{
+					products.map((product) => (
+						<li>
+							<a
+								href={`/products/${product.id}/`}
+								class="text-base-content/75 transition-colors hover:text-primary"
+							>
+								{product.data.name}
+							</a>
+						</li>
+					))
+				}
+				<li>
+					<a href="/products/" class="text-base-content/75 transition-colors hover:text-primary">
+						All products
+					</a>
+				</li>
+			</ul>
+		</nav>
+
+		<nav aria-label="Company">
+			<h2 class="text-xs font-semibold tracking-[0.16em] text-base-content/50 uppercase">Company</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				<li>
+					<a href="/services/" class="text-base-content/75 transition-colors hover:text-primary">
+						Services
+					</a>
+				</li>
+				<li>
+					<a href="/about/" class="text-base-content/75 transition-colors hover:text-primary">
+						About
+					</a>
+				</li>
+				<li>
+					<a href="/contact/" class="text-base-content/75 transition-colors hover:text-primary">
+						Contact
+					</a>
+				</li>
+				<li>
+					<a
+						href={site.github}
+						rel="noreferrer"
+						class="text-base-content/75 transition-colors hover:text-primary"
+					>
+						Open source on GitHub
+					</a>
+				</li>
+				<li>
+					<a
+						href={`mailto:${site.email}`}
+						class="text-base-content/75 transition-colors hover:text-primary"
+					>
+						{site.email}
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</Container>
+
+	<Container
+		class="flex flex-col gap-2 border-t border-base-300 py-6 text-xs text-base-content/50 sm:flex-row sm:items-center sm:justify-between"
+	>
+		<p>© {year} Delta Development.</p>
+		<p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+			<a href={site.github} rel="noreferrer" class="transition-colors hover:text-primary">
+				Open source on GitHub<span aria-hidden="true"> ↗</span>
+			</a>
+			<span class="hidden sm:inline" aria-hidden="true">·</span>
+			<span>Static site, generated with Astro.</span>
+		</p>
+	</Container>
+</footer>

@@ -1,0 +1,33 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { featuredServices as services } from "../data/services";
+---
+
+<section id="services">
+	<div class="flex flex-wrap items-end justify-between gap-4">
+		<SectionHeading
+			eyebrow="Services"
+			title="Engineering help around open systems"
+			description="The same stack and the same approach, applied to systems already in use: keep them running, connect them, bring them up to date or build the next piece."
+		/>
+		<ButtonLink href="/services/" variant="quiet">All services →</ButtonLink>
+	</div>
+
+	<div class="mt-8 grid gap-px border border-base-300 bg-base-300 sm:grid-cols-2">
+		{
+			services.map((service) => (
+				<article class="bg-base-100 p-6">
+					<h3 class="text-lg font-semibold tracking-tight">
+						<a href={`/services/#${service.id}`} class="transition-colors hover:text-primary">
+							{service.title}
+						</a>
+					</h3>
+					<p class="mt-2 max-w-xl text-sm leading-relaxed text-base-content/65">
+						{service.summary}
+					</p>
+				</article>
+			))
+		}
+	</div>
+</section>

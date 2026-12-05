@@ -1,0 +1,33 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import Container from "./Container.astro";
+import { site } from "../data/site";
+---
+
+<section id="contact" class="py-20 md:py-24">
+	<Container>
+		<div class="bg-primary px-6 py-12 text-primary-content sm:px-10 md:py-16">
+			<div class="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
+				<div>
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary-content/60 uppercase">
+						Contact
+					</p>
+					<h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+						Have a problem worth solving?
+					</h2>
+					<p class="mt-4 max-w-xl text-base leading-relaxed text-primary-content/80">
+						Tell us what you are building and where the current tools get in the way. No forms — a
+						direct email reaches the people who write the code.
+					</p>
+				</div>
+
+				<div class="flex flex-col items-start gap-3 lg:items-end">
+					<ButtonLink href={`mailto:${site.email}`} variant="invert" size="lg">
+						{site.email}
+					</ButtonLink>
+					<ButtonLink href="/products/" variant="outline-invert">See the products</ButtonLink>
+				</div>
+			</div>
+		</div>
+	</Container>
+</section>

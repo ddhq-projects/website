@@ -1,0 +1,23 @@
+---
+import ButtonLink from "./ButtonLink.astro";
+import ProductCard from "./ProductCard.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { getProducts } from "../lib/products";
+
+const products = await getProducts();
+---
+
+<section id="products">
+	<div class="flex flex-wrap items-end justify-between gap-4">
+		<SectionHeading
+			eyebrow="Products"
+			title="Open-source products for recurring problems"
+			description="Who a person is, what a product is, what a team publishes, how the work moves and whether the result is growing. Each product takes one of those questions and answers it properly."
+		/>
+		<ButtonLink href="/products/" variant="quiet">All products →</ButtonLink>
+	</div>
+
+	<div class="mt-8 grid gap-6 sm:grid-cols-2">
+		{products.map((product) => <ProductCard product={product} />)}
+	</div>
+</section>

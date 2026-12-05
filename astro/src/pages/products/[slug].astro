@@ -1,0 +1,141 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ButtonLink from "../../components/ButtonLink.astro";
+import ContactCta from "../../components/ContactCta.astro";
+import Container from "../../components/Container.astro";
+import PageBody from "../../components/PageBody.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import type { TocItem } from "../../components/PageToc.astro";
+import { site } from "../../data/site";
+import { getMarkdownToc, getProducts, type Product } from "../../lib/products";
+
+export async function getStaticPaths() {
+	const products = await getProducts();
+	return products.map((product) => ({
+		params: { slug: product.id },
+		props: { product },
+	}));
+}
+
+interface Props {
+	product: Product;
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const { name, category, tagline, status, repositoryUrl, docsUrl } = product.data;
+
+const related = (await getProducts()).filter((item) => item.id !== product.id);
+
+const toc: TocItem[] = [
+	...getMarkdownToc(product.body),
+	{ id: "other-products", label: "Other products" },
+];
+---
+
+<BaseLayout title={name} description={product.data.description}>
+	<section class="border-b border-base-300 py-12 md:py-16">
+		<Container>
+			<nav aria-label="Breadcrumb" class="text-sm text-base-content/60">
+				<ol class="flex flex-wrap items-center gap-2">
+					<li><a href="/" class="transition-colors hover:text-primary">Home</a></li>
+					<li aria-hidden="true">/</li>
+					<li><a href="/products/" class="transition-colors hover:text-primary">Products</a></li>
+					<li aria-hidden="true">/</li>
+					<li aria-current="page" class="text-base-content">{name}</li>
+				</ol>
+			</nav>
+
+			<div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
+				<div>
+					<p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">{category}</p>
+					<h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{name}</h1>
+					<p class="mt-4 max-w-2xl text-xl leading-relaxed text-base-content/70">{tagline}</p>
+					{
+						status && (
+							<p class="mt-6 inline-flex border border-base-300 px-3 py-1 text-xs tracking-[0.12em] text-base-content/70 uppercase">
+								{status}
+							</p>
+						)
+					}
+				</div>
+
+				<aside class="border-t border-base-300 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+					<dl class="space-y-5 text-sm">
+						<div>
+							<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+								Category
+							</dt>
+							<dd class="mt-1.5 text-base-content/80">{category}</dd>
+						</div>
+
+						{
+							repositoryUrl && (
+								<div>
+									<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+										Repository
+									</dt>
+									<dd class="mt-1.5">
+										<a
+											href={repositoryUrl}
+											rel="noreferrer"
+											class="text-primary hover:underline"
+										>
+											Source code
+										</a>
+									</dd>
+								</div>
+							)
+						}
+
+						{
+							docsUrl && (
+								<div>
+									<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+										Documentation
+									</dt>
+									<dd class="mt-1.5">
+										<a href={docsUrl} rel="noreferrer" class="text-primary hover:underline">
+											Read the docs
+										</a>
+									</dd>
+								</div>
+							)
+						}
+
+						<div>
+							<dt class="text-[0.6875rem] font-semibold tracking-[0.16em] text-base-content/50 uppercase">
+								Contact
+							</dt>
+							<dd class="mt-1.5">
+								<a href={`mailto:${site.email}`} class="text-primary hover:underline">
+									{site.email}
+								</a>
+							</dd>
+						</div>
+					</dl>
+
+					<ButtonLink href={`mailto:${site.email}`} variant="outline" class="mt-6 w-full">
+						Talk to us
+					</ButtonLink>
+				</aside>
+			</div>
+		</Container>
+	</section>
+
+	<PageBody items={toc}>
+		<div class="prose-ddhq">
+			<Content />
+		</div>
+
+		<section id="other-products">
+			<h2 class="text-2xl font-semibold tracking-tight">Other products</h2>
+			<div class="mt-8 grid gap-6 sm:grid-cols-2">
+				{related.map((item) => <ProductCard product={item} />)}
+			</div>
+		</section>
+	</PageBody>
+
+	<ContactCta />
+</BaseLayout>

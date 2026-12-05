@@ -1,23 +1,44 @@
-.PHONY: install dev build preview deploy clean help
+.DEFAULT_GOAL := help
 
-help: ## Показать список команд
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
-	awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
+.PHONY: help dev down check build preview deploy deploy-dry deploy-bunny
 
-install: ## Установить зависимости (pnpm)
-	pnpm install
+help:
+	@printf '%s\n' \
+	  'make dev          Start the Astro dev server' \
+	  'make down         Stop the background dev server' \
+	  'make check        Type-check the project and its content schema' \
+	  'make build        Build the static site into astro/dist/' \
+	  'make preview      Preview the built site locally' \
+	  'make deploy       Build and publish to production (GitHub Pages mirror)' \
+	  'make deploy-dry   Verify and show what make deploy would publish' \
+	  'make deploy-bunny Build and publish dist/ to Bunny CDN (alternative channel)'
 
-dev: ## Запустить dev-сервер (localhost)
-	pnpm dev
+dev:
+	cd astro && npx astro dev
 
-build: ## Production-сборка в dist/
-	pnpm build
+down:
+	cd astro && npx astro dev stop
 
-preview: ## Preview production-сборки
-	pnpm preview
+check:
+	cd astro && npm run check
 
-deploy: build ## Собрать и отправить dist/ на GitHub Pages (через gh-pages)
-	npx gh-pages -d dist -m "deploy [ci skip]"
+build:
+	cd astro && npm run build
 
-clean: ## Очистить dist/ и node_modules/
-	rm -rf dist node_modules
+preview:
+	cd astro && npm run preview
+
+# Production is GitHub Pages from the ddhq-projects/website mirror: this target
+# verifies the site, mirrors the working tree there and pushes, which triggers
+# the deploy workflow. See scripts/deploy-pages.sh.
+deploy:
+	./scripts/deploy-pages.sh
+
+deploy-dry:
+	./scripts/deploy-pages.sh --dry-run
+
+# Alternative channel. Needs BUNNY_STORAGE_ZONE, BUNNY_STORAGE_KEY,
+# BUNNY_PULLZONE_ID and BUNNY_API_KEY in astro/.env, the root .env or the
+# environment (see astro/.env.example). No Bunny zone exists for ddhq.site yet.
+deploy-bunny:
+	cd astro && npm run deploy
